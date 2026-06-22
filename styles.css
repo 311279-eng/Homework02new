@@ -1,0 +1,333 @@
+:root {
+  color-scheme: dark;
+  font-family: 'Noto Sans TC', sans-serif;
+  background-color: #10121a;
+  color: #edf2ff;
+  accent-color: #7c5cff;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html, body {
+  min-height: 100%;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background: radial-gradient(circle at top, rgba(124, 92, 255, 0.35), transparent 26%),
+    radial-gradient(circle at bottom left, rgba(255, 103, 121, 0.2), transparent 20%),
+    #090b13;
+}
+
+button, input, textarea {
+  font: inherit;
+}
+
+.topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1rem 1.5rem;
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  background: rgba(14, 17, 32, 0.92);
+  backdrop-filter: blur(14px);
+  border-bottom: 1px solid rgba(255,255,255,0.08);
+}
+
+.brand {
+  font-size: 1.25rem;
+  font-weight: 700;
+}
+
+nav {
+  display: flex;
+  gap: 0.75rem;
+}
+
+.nav-button {
+  border: 1px solid rgba(255,255,255,0.12);
+  background: transparent;
+  color: inherit;
+  padding: 0.75rem 1rem;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: all 200ms ease;
+}
+
+.nav-button.active,
+.nav-button:hover {
+  border-color: rgba(124,92,255,0.8);
+  background: rgba(124,92,255,0.12);
+}
+
+.app-shell {
+  max-width: 960px;
+  margin: 2rem auto;
+  padding: 0 1rem 2rem;
+}
+
+.page {
+  display: none;
+}
+
+.page.active-page {
+  display: block;
+}
+
+.study-header,
+.word-list-panel {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 1.25rem;
+}
+
+.title {
+  font-size: clamp(1.5rem, 2vw, 2rem);
+  font-weight: 700;
+}
+
+.progress {
+  color: #b3c1ff;
+  font-size: 0.95rem;
+}
+
+.card-scene {
+  display: flex;
+  justify-content: center;
+  padding: 1rem 0;
+}
+
+.card {
+  width: min(420px, 88vw);
+  min-height: 320px;
+  perspective: 1600px;
+  cursor: pointer;
+  position: relative;
+  transform-style: preserve-3d;
+}
+
+.card-face {
+  width: 100%;
+  min-height: 320px;
+  position: absolute;
+  inset: 0;
+  border-radius: 24px;
+  padding: 2rem;
+  display: grid;
+  place-items: center;
+  text-align: center;
+  transition: transform 0.7s ease;
+  backface-visibility: hidden;
+  box-shadow: 0 30px 80px rgba(0, 0, 0, 0.3);
+}
+
+.card-front {
+  background: linear-gradient(180deg, rgba(124,92,255,0.92), rgba(69,54,170,0.92));
+}
+
+.card-back {
+  background: linear-gradient(180deg, rgba(20, 23, 43, 0.96), rgba(34, 39, 76, 0.96));
+  transform: rotateY(180deg);
+  padding-top: 1.5rem;
+  align-items: start;
+}
+
+.card.is-flipped .card-front {
+  transform: rotateY(180deg);
+}
+
+.card.is-flipped .card-back {
+  transform: rotateY(360deg);
+}
+
+.card-front > *,
+.card-back > * {
+  width: 100%;
+}
+
+.card-word {
+  font-size: clamp(2.25rem, 4vw, 4rem);
+  font-weight: 900;
+  letter-spacing: 0.035em;
+}
+
+.back-content {
+  width: 100%;
+  display: grid;
+  gap: 1rem;
+  align-items: start;
+}
+
+.back-content p {
+  margin: 0;
+  line-height: 1.75;
+}
+
+.back-content .field-title {
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: #daddff;
+}
+
+.back-content .field-value {
+  font-size: 1rem;
+  color: #e7ebff;
+}
+
+.study-controls,
+.form-actions {
+  display: flex;
+  gap: 1rem;
+  justify-content: center;
+  flex-wrap: wrap;
+  margin-top: 1.5rem;
+}
+
+.action-button,
+.primary-button,
+.secondary-button,
+.text-button {
+  border: none;
+  border-radius: 999px;
+  padding: 0.95rem 1.4rem;
+  cursor: pointer;
+  transition: transform 150ms ease, background-color 150ms ease;
+}
+
+.action-button,
+.primary-button {
+  background: #7c5cff;
+  color: white;
+}
+
+.secondary-button {
+  background: rgba(255,255,255,0.1);
+  color: #f4f7ff;
+}
+
+.text-button {
+  background: transparent;
+  color: #a8b6ff;
+}
+
+.action-button:hover,
+.primary-button:hover,
+.secondary-button:hover,
+.text-button:hover {
+  transform: translateY(-1px);
+}
+
+.word-form {
+  background: rgba(14,17,32,0.92);
+  border: 1px solid rgba(255,255,255,0.08);
+  border-radius: 20px;
+  padding: 1.5rem;
+  display: grid;
+  gap: 1rem;
+}
+
+.form-row {
+  display: grid;
+  gap: 0.5rem;
+}
+
+label {
+  font-size: 0.95rem;
+  color: #c7d0ff;
+}
+
+input,
+textarea {
+  resize: vertical;
+  width: 100%;
+  border: 1px solid rgba(255,255,255,0.12);
+  border-radius: 14px;
+  background: rgba(9,11,19,0.98);
+  color: white;
+  padding: 0.9rem 1rem;
+  outline: none;
+}
+
+input:focus,
+textarea:focus {
+  border-color: rgba(124,92,255,0.9);
+  box-shadow: 0 0 0 4px rgba(124,92,255,0.12);
+}
+
+.word-list-panel {
+  flex-direction: column;
+  align-items: stretch;
+  margin-top: 1.5rem;
+}
+
+.panel-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.word-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.85rem;
+}
+
+.word-item {
+  background: rgba(20,22,39,0.96);
+  border: 1px solid rgba(255,255,255,0.08);
+  border-radius: 18px;
+  padding: 1rem 1rem;
+  display: grid;
+  gap: 0.5rem;
+}
+
+.word-item strong {
+  font-size: 1rem;
+}
+
+.word-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+
+.word-item button {
+  border: none;
+  background: rgba(255,255,255,0.08);
+  color: #d2d8ff;
+  border-radius: 999px;
+  padding: 0.55rem 0.85rem;
+  cursor: pointer;
+}
+
+.word-item button:hover {
+  background: rgba(124,92,255,0.18);
+}
+
+.empty-state {
+  text-align: center;
+  color: #8f9bdd;
+  padding: 2rem 0;
+}
+
+@media (max-width: 680px) {
+  .topbar {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .card {
+    min-height: 280px;
+  }
+}

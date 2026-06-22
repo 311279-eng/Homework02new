@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>背單字卡片</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">背單字小幫手</div>
+    <nav>
+      <button id="nav-study" class="nav-button active">學習頁</button>
+      <button id="nav-manage" class="nav-button">管理頁</button>
+    </nav>
+  </header>
+
+  <main class="app-shell">
+    <section id="study-page" class="page active-page">
+      <div class="study-header">
+        <div class="title">翻頁背單字</div>
+        <div class="progress" id="progress-text"></div>
+      </div>
+
+      <div class="card-scene">
+        <div class="card" id="word-card">
+          <div class="card-face card-front" id="card-front"></div>
+          <div class="card-face card-back" id="card-back"></div>
+        </div>
+      </div>
+
+      <div class="study-controls">
+        <button id="prev-word" class="action-button">上一個</button>
+        <button id="next-word" class="action-button">下一個</button>
+      </div>
+    </section>
+
+    <section id="manage-page" class="page">
+      <div class="title">單字管理</div>
+      <form id="word-form" class="word-form">
+        <div class="form-row">
+          <label for="word-input">英文單字</label>
+          <input id="word-input" type="text" placeholder="輸入英文單字" required />
+        </div>
+
+        <div class="form-row">
+          <label for="translation-input">翻譯</label>
+          <input id="translation-input" type="text" placeholder="中文翻譯" />
+        </div>
+
+        <div class="form-row">
+          <label for="pos-input">詞性</label>
+          <input id="pos-input" type="text" placeholder="例如：noun / verb / adjective" />
+        </div>
+
+        <div class="form-row">
+          <label for="example-input">例句</label>
+          <textarea id="example-input" rows="3" placeholder="例句"></textarea>
+        </div>
+
+        <div class="form-row">
+          <label for="root-input">字根分析</label>
+          <textarea id="root-input" rows="3" placeholder="字根分析"></textarea>
+        </div>
+
+        <div class="form-actions">
+          <button type="button" id="auto-fill" class="secondary-button">自動填入</button>
+          <button type="submit" class="primary-button">新增單字</button>
+        </div>
+      </form>
+
+      <div class="word-list-panel">
+        <div class="panel-header">
+          <span>已儲存單字</span>
+          <button id="clear-all" class="text-button">全部清除</button>
+        </div>
+        <ul id="word-list" class="word-list"></ul>
+      </div>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
